@@ -1,0 +1,128 @@
+---
+import Base from "./Base.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { href, published } from "../lib/data";
+import { Image } from "astro:assets";
+interface Props {
+  post: CollectionEntry<"writeups" | "notes">;
+  draft?: boolean;
+}
+const { post, draft = false } = Astro.props;
+const { Content, headings } = await render(post),
+  d = post.data,
+  section = post.collection,
+  entries = await published(section),
+  i = entries.findIndex((x) => x.id === post.id);
+const prev = i > 0 ? entries[i - 1] : null,
+  next = i >= 0 ? entries[i + 1] : null;
+---
+
+<Base title={d.title} description={d.summary} privatePage={draft}>
+  <div class="crumb">
+    <a href={href()}>Home</a> / <a href={href(section + "/")}>{section}</a> /{" "}
+    {draft ? "Draft preview" : d.title}
+  </div>
+  <div class="articlegrid">
+    <article>
+      <p class="eyebrow">
+        // {draft ? "PRIVATE DRAFT PREVIEW" : d.category.toUpperCase()}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <div class="meta">
+        {[
+          d.os,
+          d.difficulty,
+          draft ? "Unpublished template" : d.date.toISOString().slice(0, 10),
+          !draft && d.status,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </div>
+      <div class="prose">
+        {d.cover && (
+          <Image
+            src={d.cover}
+            alt={d.coverAlt || ""}
+            widths={[480, 800, 1200]}
+            sizes="(max-width:820px) 90vw, 740px"
+            loading="lazy"
+          />
+        )}
+        {d.attackPath?.length && (
+          <section>
+            <h2>Attack path at a glance</h2>
+            <ol>
+              {d.attackPath.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+        <Content />
+      </div>
+      <div class="articlelinks">
+        {prev && (
+          <a href={href(section + "/" + prev.id + "/")}>
+            Previous · {prev.data.title}
+          </a>
+        )}
+        {next && (
+          <a href={href(section + "/" + next.id + "/")}>
+            Next · {next.data.title}
+          </a>
+        )}
+        <a href={href(section + "/")}>All {section}</a>
+      </div>
+    </article>
+    <aside class="sidenav">
+      <p class="eyebrow">// CONTENTS</p>
+      {headings
+        .filter((h) => h.depth === 2)
+        .map((h) => (
+          <a href={"#" + h.slug}>{h.text}</a>
+        ))}
+      {d.tags.length > 0 && (
+        <div class="block">
+          <p class="eyebrow">// TAGS</p>
+          {d.tags.map((t) => (
+            <span>#{t} </span>
+          ))}
+        </div>
+      )}
+      {d.mitre && (
+        <div>
+          <p class="eyebrow">// MITRE ATT&amp;CK</p>
+          {d.mitre.join(", ")}
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>
+<script>
+  for (const pre of document.querySelectorAll(".prose pre")) {
+    const wrap = document.createElement("div");
+    wrap.className = "codewrap";
+    pre.before(wrap);
+    wrap.append(pre);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy";
+    btn.textContent = "Copy";
+    wrap.append(btn);
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent || "");
+        btn.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        btn.textContent = "Selected";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1800);
+    };
+  }
+</script>

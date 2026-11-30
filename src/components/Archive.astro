@@ -1,0 +1,101 @@
+---
+import { published, postInfo, categories, href, review } from "../lib/data";
+import Icon from "./Icon.astro";
+const { home = false } = Astro.props;
+const posts = (await published("writeups")).map(postInfo);
+const filters = [
+  "All",
+  ...categories,
+  ...(home
+    ? []
+    : [...new Set(posts.flatMap((p) => p.tags))].filter(
+        (t) => !categories.some((c) => c.toLowerCase() === t.toLowerCase()),
+      )),
+];
+---
+
+<section class="archive" data-limit={home ? 5 : 0}>
+  {home && (
+    <div class="sectiontitle">
+      <div>
+        <p class="eyebrow">
+          <span>//</span> WRITEUP INDEX
+        </p>
+        <h2>Latest writeups</h2>
+      </div>
+      <a class="textlink" href={href("writeups/")}>
+        All writeups <Icon name="arrow" size={15} />
+      </a>
+    </div>
+  )}
+  <div class="filters" aria-label="Filter writeups">
+    {filters.map((f, i) => (
+      <button aria-pressed={i === 0} data-filter={f.toLowerCase()}>
+        {f}
+      </button>
+    ))}
+  </div>
+  <div class="rows">
+    {posts.map((p) => (
+      <a class="postrow" data-terms={JSON.stringify(p.terms)} href={p.url}>
+        <i class="tile">
+          <Icon name="file" />
+        </i>
+        <div>
+          <strong>{p.title}</strong>
+          <p>{p.summary}</p>
+        </div>
+        <span class="pill">{p.os}</span>
+      </a>
+    ))}
+    <div class="empty" hidden={posts.length > 0}>
+      <span class="tile">
+        <Icon name="folder" size={23} />
+      </span>
+      <div>
+        <strong class="empty-title">No published writeups yet</strong>
+        <p class="empty-desc">
+          New entries will appear here as I publish them.
+        </p>
+      </div>
+    </div>
+    {review && (
+      <a class="draftrow" href={href("preview/article/")}>
+        <span class="badge">DRAFT</span>
+        <strong>Inside a writeup</strong>
+        <span class="draftdesc">Article template preview</span>
+        <Icon name="arrow" size={16} />
+      </a>
+    )}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>(".archive").forEach((section) => {
+    const filters = section.querySelector<HTMLElement>(".filters")!,
+      buttons = filters.querySelectorAll("button"),
+      rows = [...section.querySelectorAll<HTMLElement>("[data-terms]")],
+      empty = section.querySelector<HTMLElement>(".empty")!;
+    function select(btn: HTMLButtonElement) {
+      const f = btn.dataset.filter;
+      let count = 0;
+      const limit = Number(section.dataset.limit);
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      rows.forEach((row) => {
+        const match = f === "all" || JSON.parse(row.dataset.terms!).includes(f);
+        row.hidden = !match || (limit > 0 && count >= limit);
+        if (match) count++;
+      });
+      empty.hidden = count > 0;
+      empty.querySelector("strong")!.textContent =
+        f === "all"
+          ? "No published writeups yet"
+          : "No published " + btn.textContent + " writeups yet";
+      empty.querySelector("p")!.textContent =
+        f === "all"
+          ? "New entries will appear here as I publish them."
+          : "Choose another filter to browse the archive.";
+    }
+    buttons.forEach((b) => (b.onclick = () => select(b)));
+    select(buttons[0]);
+  });
+</script>

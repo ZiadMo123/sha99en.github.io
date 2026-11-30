@@ -1,0 +1,81 @@
+---
+import "../styles/site.css";
+import { href, socials } from "../lib/data";
+import Icon from "../components/Icon.astro";
+interface Props {
+  title: string;
+  description?: string;
+  privatePage?: boolean;
+}
+const {
+  title,
+  description = "Writeups and field notes from Ziad Mohamad’s cybersecurity lab.",
+  privatePage = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Ziad’s Lab</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title + " | Ziad’s Lab"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href={href("rss.xml")}
+      title="Ziad’s Lab"
+    />
+    <link rel="icon" href={href("favicon.svg")} />
+    {privatePage && <meta name="robots" content="noindex,nofollow" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href={href()} aria-label="Ziad’s Lab home">
+          <i>
+            <Icon name="shell" size={19} />
+          </i>
+          ziad<span>@</span>lab<span>:~$</span>
+        </a>
+        <nav aria-label="Main navigation">
+          {["Writeups", "Notes", "About"].map((v) => (
+            <a
+              aria-current={
+                Astro.url.pathname.startsWith(href(v.toLowerCase() + "/"))
+                  ? "page"
+                  : undefined
+              }
+              href={href(v.toLowerCase() + "/")}
+            >
+              {v}
+            </a>
+          ))}
+
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>
+        © Ziad Mohamad <b>/</b> Built with Astro
+      </span>
+      <a href={href("projects/")}>Projects</a>
+      {socials.map((s) => (
+        <a href={s.url}>{s.name}</a>
+      ))}
+    </footer>
+  </body>
+</html>

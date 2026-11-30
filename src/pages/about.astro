@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import { timeline, certs, bio, href } from "../lib/data";
+import Icon from "../components/Icon.astro";
+---
+
+<Base title="About Ziad">
+  <section class="aboutbox">
+    <div class="termbar">
+      <Icon name="shell" /> ziad@lab:~
+    </div>
+    <div class="aboutintro">
+      <p class="mono accent">$ whoami</p>
+      <h1>Ziad Mohamad</h1>
+      <p class="eyebrow">PENETRATION TESTING &amp; SECURITY RESEARCH</p>
+      <p class="lead">{bio}</p>
+    </div>
+  </section>
+  <section class="block">
+    <p class="eyebrow">// CREDENTIALS</p>
+    <h2>Certifications</h2>
+    <div class="certgrid">
+      {certs.map((c) => (
+        <div class="panel">
+          <div class="eyebrow">{c.issuer}</div>
+          <h3>{c.name}</h3>
+          <span class="mono muted">{c.date}</span>
+          {c.url && (
+            <a class="textlink verify" href={c.url}>
+              Verify credential <Icon name="arrow" size={14} />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="block">
+    <p class="eyebrow">// LOG</p>
+    <h2>Milestone timeline</h2>
+    <ol class="timeline">
+      {timeline.map(([date, event]) => (
+        <li>
+          <span class="eyebrow">{date}</span>
+          <strong>{event}</strong>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="block">
+    <p class="eyebrow">// LAB MILESTONES</p>
+    <h2>Pro Labs</h2>
+    {["Dante", "Zephyr"].map((lab) => (
+      <div class="projectstrip"><Icon name="layers" /><span>{lab}</span><small class="muted">Pro Lab completed</small></div>
+    ))}
+      <a class="textlink" href={href("projects/")}>
+        View projects
+      </a>
+  </section>
+  <section class="block">
+    <p class="eyebrow">// TOOLBOX</p>
+    <h2>Tools I use</h2>
+    <div class="tags">
+      {["Burp Suite", "BloodHound", "Nmap", "Wireshark", "Impacket", "NetExec", "Certipy", "Rubeus", "Ligolo-ng", "Metasploit", "Hashcat", "OWASP ZAP"].map(
+        (t) => (
+          <span>{t}</span>
+        ),
+      )}
+    </div>
+  </section>
+</Base>

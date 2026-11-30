@@ -1,0 +1,13 @@
+---
+import { getEntry } from "astro:content";
+import Article from "../../layouts/Article.astro";
+import { review } from "../../lib/data";
+export async function getStaticPaths() {
+  const post = await getEntry("writeups", "article-layout");
+  return review && post
+    ? [{ params: { slug: "article" }, props: { post } }]
+    : [];
+}
+---
+
+<Article post={Astro.props.post} draft />

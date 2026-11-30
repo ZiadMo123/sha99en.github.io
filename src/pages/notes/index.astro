@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import { published, href } from "../../lib/data";
+const posts = await published("notes");
+---
+
+<Base title="Field notes">
+  <div class="pagetop">
+    <p class="eyebrow">// LAB NOTEBOOK</p>
+    <h1>
+      Notes &amp; lessons<span>.</span>
+    </h1>
+    <p class="lead">Shorter entries from my cybersecurity notebook.</p>
+  </div>
+  {["Field notes", "Lessons learned"].map((name, i) => {
+    const items = posts.filter(
+      (p) =>
+        (p.data.category.toLowerCase() === "lessons learned") === Boolean(i),
+    );
+    return (
+      <section id={name.toLowerCase().replace(" ", "-")} class="block">
+        <h2>{name}</h2>
+        {items.length ? (
+          items.map((p) => (
+            <a class="postrow" href={href("notes/" + p.id + "/")}>
+              <div>
+                <strong>{p.data.title}</strong>
+                <p>{p.data.summary}</p>
+              </div>
+            </a>
+          ))
+        ) : (
+          <p class="panel muted">No published {name.toLowerCase()} yet.</p>
+        )}
+      </section>
+    );
+  })}
+</Base>

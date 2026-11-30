@@ -1,0 +1,46 @@
+---
+import { href, published } from "../lib/data";
+import Icon from "./Icon.astro";
+const items = await published("notes");
+const cards = [
+  {
+    type: "FIELD NOTES",
+    icon: "book",
+    title: "Notes from the lab",
+    text: "Short observations on tools, techniques, and the details worth keeping.",
+    key: "field-notes",
+  },
+  {
+    type: "LESSONS LEARNED",
+    icon: "bulb",
+    title: "Lessons along the way",
+    text: "A place for wrong turns, debugging habits, and what I’d try next time.",
+    key: "lessons-learned",
+  },
+];
+---
+
+<div class="notegrid">
+  {cards.map((c, i) => {
+    const post = items.find(
+      (p) =>
+        (p.data.category.toLowerCase() === "lessons learned") === Boolean(i),
+    );
+    return (
+      <a
+        class="notecard"
+        href={post ? href("notes/" + post.id + "/") : href("notes/#" + c.key)}
+      >
+        <div class="cardtop">
+          <span class="tile">
+            <Icon name={c.icon} />
+          </span>
+          <span class="eyebrow">{c.type}</span>
+          <Icon name="arrow" size={16} />
+        </div>
+        <h3>{post?.data.title || c.title}</h3>
+        <p>{post?.data.summary || c.text}</p>
+      </a>
+    );
+  })}
+</div>

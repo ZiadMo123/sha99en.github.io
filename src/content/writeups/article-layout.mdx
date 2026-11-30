@@ -1,0 +1,34 @@
+---
+title: Inside a writeup
+date: 2026-11-30
+summary: A draft template for reviewing the article layout. The sections below show where evidence, reasoning, and lessons will go.
+category: Template
+tags: [template]
+draft: true
+status: pending
+---
+import Callout from '../../components/Callout.astro';
+
+## Starting point
+
+Describe the question that prompted the investigation, the permitted scope, and the observations available at the start.
+
+## Recording evidence
+
+Introduce each command with the question it answers. This harmless example prints a heading for a local observation log.
+
+```sh
+printf '%s\n' 'Observation log'
+```
+
+<Callout kind="Rabbit hole">Describe an assumption that cost time and the observation that ruled it out.</Callout>
+
+## Explaining the result
+
+Connect the observation to its underlying cause. Add a captioned, sanitized screenshot when an image explains the result more clearly than prose.
+
+<Callout kind="Why it worked">Identify the condition that made the observed behavior possible.</Callout>
+
+## Looking back
+
+<Callout kind="Lesson learned">Record one check or habit to carry into the next investigation.</Callout>

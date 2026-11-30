@@ -1,0 +1,12 @@
+---
+import Article from "../../layouts/Article.astro";
+import { published } from "../../lib/data";
+export async function getStaticPaths() {
+  return (await published("notes")).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+---
+
+<Article post={Astro.props.post} />

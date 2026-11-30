@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { href } from "../lib/data";
+---
+
+<Base title="Projects">
+  <div class="pagetop">
+    <p class="eyebrow">// LAB MILESTONES</p>
+    <h1>
+      Projects<span>.</span>
+    </h1>
+    <p class="lead">Lab completions and engineering work from my studies.</p>
+  </div>
+  <div class="projectlist">
+    {[
+      ["Dante", "HACK THE BOX", "Completed the Dante Pro Lab."],
+      ["Zephyr", "HACK THE BOX", "Completed the Zephyr Pro Lab."],
+      [
+        "Embedded AI on custom hardware",
+        "GRADUATION PROJECT",
+        "Computer Engineering, Arab Academy for Science & Technology (AAST). Completed July 2024.",
+      ],
+    ].map(([title, label, desc]) => (
+      <article class="panel">
+        <span class="tile">
+          <Icon name="layers" />
+        </span>
+        <div>
+          <p class="eyebrow">{label}</p>
+          <h2>{title}</h2>
+          <p>{desc}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="textlink" href={href("about/")}>
+    About Ziad <Icon name="arrow" size={16} />
+  </a>
+</Base>

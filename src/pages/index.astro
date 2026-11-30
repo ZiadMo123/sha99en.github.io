@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import Terminal from "../components/Terminal.astro";
+import Archive from "../components/Archive.astro";
+import NotesCards from "../components/NotesCards.astro";
+import Icon from "../components/Icon.astro";
+import { href } from "../lib/data";
+---
+
+<Base title="Ziad Mohamad · Cybersecurity lab">
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">
+        <span class="dot"></span> ZIAD MOHAMAD <b>/</b> SECURITY LAB
+      </p>
+      <h1>
+        I break boxes,
+        <br />
+        then explain
+        <br />
+        <em>why it worked.</em>
+      </h1>
+      <p class="lead">
+        Writeups, attack chains, and the mistakes in between. Mostly Active
+        Directory, web security, and whatever I learn next.
+      </p>
+      <div class="actions">
+        <a class="primary" href={href("writeups/")}>
+          <Icon name="book" size={16} /> Browse writeups
+        </a>
+        <a class="secondary" href={href("about/")}>
+          About me
+        </a>
+      </div>
+    </div>
+    <Terminal />
+  </section>
+  <Archive home />
+  <section class="notesection">
+    <div class="sectiontitle">
+      <div>
+        <p class="eyebrow">
+          <span>//</span> LAB NOTEBOOK
+        </p>
+        <h2>Notes &amp; lessons</h2>
+      </div>
+      <a class="textlink" href={href("notes/")}>
+        All notes <Icon name="arrow" size={15} />
+      </a>
+    </div>
+    <NotesCards />
+  </section>
+  <div class="projectstrip">
+    <Icon name="layers" />
+    <a href={href("projects/")}>Explore my projects and lab milestones</a>
+    <Icon name="arrow" size={15} />
+  </div>
+</Base>

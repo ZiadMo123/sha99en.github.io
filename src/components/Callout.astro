@@ -1,0 +1,8 @@
+---
+const { kind = "Why it worked" } = Astro.props;
+---
+
+<aside class:list={["callout", { rabbit: kind === "Rabbit hole" }]}>
+  <strong>{kind}</strong>
+  <slot />
+</aside>
