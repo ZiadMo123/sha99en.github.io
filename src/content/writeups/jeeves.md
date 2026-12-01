@@ -74,14 +74,14 @@ The `/askjeeves/` path looked like the actual application, and the `/log` and `/
 I opened `/askjeeves/log/all` first. The page was a Jenkins log, and it showed the application running from a Windows path under `C:\Users\Administrator\.jenkins`.
 
 <figure>
-  <img src="/images/jeeves/jenkins-log.png" alt="Jenkins log showing its Windows installation path and the Jetty service" width="1402" height="381" loading="lazy" decoding="async" />
+  <img src="../../images/jeeves/jenkins-log.png" alt="Jenkins log showing its Windows installation path and the Jetty service" width="1402" height="381" loading="lazy" decoding="async" />
   <figcaption>The exposed Jenkins logs confirmed that Jenkins was running on Windows.</figcaption>
 </figure>
 
 Next, I visited `http://10.129.228.112:50000/askjeeves/` and landed directly on the Jenkins dashboard. I did not have to log in.
 
 <figure>
-  <img src="/images/jeeves/jenkins-dashboard.png" alt="Jenkins dashboard accessible without authentication" width="2559" height="629" loading="lazy" decoding="async" />
+  <img src="../../images/jeeves/jenkins-dashboard.png" alt="Jenkins dashboard accessible without authentication" width="2559" height="629" loading="lazy" decoding="async" />
   <figcaption>The Jenkins dashboard was accessible without credentials.</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ println("${cmd.text}");
 It returned `jeeves\kohsuke`.
 
 <figure>
-  <img src="/images/jeeves/script-console-whoami.png" alt="Jenkins Groovy Script Console executing whoami as jeeves backslash kohsuke" width="588" height="452" loading="lazy" decoding="async" />
+  <img src="../../images/jeeves/script-console-whoami.png" alt="Jenkins Groovy Script Console executing whoami as jeeves backslash kohsuke" width="588" height="452" loading="lazy" decoding="async" />
   <figcaption>The Script Console gave me command execution as `jeeves\kohsuke`.</figcaption>
 </figure>
 
@@ -139,7 +139,7 @@ s.close();
 The connection came through, giving me a Windows command shell as `jeeves\kohsuke`.
 
 <figure>
-  <img src="/images/jeeves/reverse-shell.png" alt="Netcat reverse shell connection from Jeeves showing the kohsuke account" width="925" height="375" loading="lazy" decoding="async" />
+  <img src="../../images/jeeves/reverse-shell.png" alt="Netcat reverse shell connection from Jeeves showing the kohsuke account" width="925" height="375" loading="lazy" decoding="async" />
   <figcaption>Reverse shell received on port 4444.</figcaption>
 </figure>
 
@@ -148,7 +148,7 @@ The connection came through, giving me a Windows command shell as `jeeves\kohsuk
 While checking the user's files, I found `CEH.kdbx` in `C:\Users\Kohsuke\Documents`.
 
 <figure>
-  <img src="/images/jeeves/keepass-file.png" alt="Windows command prompt listing CEH.kdbx in Kohsuke's Documents folder" width="752" height="325" loading="lazy" decoding="async" />
+  <img src="../../images/jeeves/keepass-file.png" alt="Windows command prompt listing CEH.kdbx in Kohsuke's Documents folder" width="752" height="325" loading="lazy" decoding="async" />
   <figcaption>The `CEH.kdbx` file in the user's Documents directory.</figcaption>
 </figure>
 
