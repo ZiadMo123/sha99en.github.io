@@ -10,18 +10,19 @@ import { href } from "../lib/data";
     <h1>
       Projects<span>.</span>
     </h1>
-    <p class="lead">Lab completions and engineering work from my studies.</p>
+    <p class="lead">Lab completions and personal security projects.</p>
   </div>
   <div class="projectlist">
     {[
       ["Dante", "HACK THE BOX", "Completed the Dante Pro Lab."],
       ["Zephyr", "HACK THE BOX", "Completed the Zephyr Pro Lab."],
       [
-        "Embedded AI on custom hardware",
-        "GRADUATION PROJECT",
-        "Computer Engineering, Arab Academy for Science & Technology (AAST). Completed July 2024.",
+        "PenKit",
+        "PERSONAL PROJECT",
+        "A personal security project. Source code and project details are available on GitHub.",
+        "https://github.com/ZiadMo123/PenKit",
       ],
-    ].map(([title, label, desc]) => (
+    ].map(([title, label, desc, url]) => (
       <article class="panel">
         <span class="tile">
           <Icon name="layers" />
@@ -30,6 +31,11 @@ import { href } from "../lib/data";
           <p class="eyebrow">{label}</p>
           <h2>{title}</h2>
           <p>{desc}</p>
+          {url && (
+            <a class="textlink" href={url} target="_blank" rel="noopener noreferrer">
+              View on GitHub <Icon name="arrow" size={16} />
+            </a>
+          )}
         </div>
       </article>
     ))}
