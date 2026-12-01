@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
 import { href, socials } from "../lib/data";
+import { NOTES_ENABLED } from "../lib/features";
 import Icon from "../components/Icon.astro";
 interface Props {
   title: string;
@@ -49,7 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           ziad<span>@</span>lab<span>:~$</span>
         </a>
         <nav aria-label="Main navigation">
-          {["Writeups", "Notes", "About"].map((v) => (
+          {["Writeups", ...(NOTES_ENABLED ? ["Notes"] : []), "About"].map((v) => (
             <a
               aria-current={
                 Astro.url.pathname.startsWith(href(v.toLowerCase() + "/"))

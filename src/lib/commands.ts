@@ -1,3 +1,5 @@
+import { NOTES_ENABLED } from "./features";
+
 export const commands: Record<string, string> = {
   help: "Command index",
   whoami: "About me",
@@ -8,7 +10,7 @@ export const commands: Record<string, string> = {
   web: "Web security",
   writeups: "All writeups",
   projects: "Lab projects",
-  notes: "Field notes",
+  ...(NOTES_ENABLED ? { notes: "Field notes" } : {}),
   open: "Open a result by number",
   clear: "Clear terminal",
 };
@@ -97,7 +99,7 @@ export function mount(root: HTMLElement) {
         );
       results.forEach((p, i) => link(i + 1 + ". " + p.title, p.url));
       link("Browse writeups", data.base + "writeups/");
-    } else if (cmd === "projects" || cmd === "notes") {
+    } else if (cmd === "projects" || (NOTES_ENABLED && cmd === "notes")) {
       link(commands[cmd], data.base + cmd + "/");
     } else if (cmd === "open") {
       const n = Number(args[0]);

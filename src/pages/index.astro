@@ -5,6 +5,7 @@ import Archive from "../components/Archive.astro";
 import NotesCards from "../components/NotesCards.astro";
 import Icon from "../components/Icon.astro";
 import { href } from "../lib/data";
+import { NOTES_ENABLED } from "../lib/features";
 ---
 
 <Base title="Ziad Mohamad · Cybersecurity lab">
@@ -36,20 +37,22 @@ import { href } from "../lib/data";
     <Terminal />
   </section>
   <Archive home />
-  <section class="notesection">
-    <div class="sectiontitle">
-      <div>
-        <p class="eyebrow">
-          <span>//</span> LAB NOTEBOOK
-        </p>
-        <h2>Notes &amp; lessons</h2>
+  {NOTES_ENABLED && (
+    <section class="notesection">
+      <div class="sectiontitle">
+        <div>
+          <p class="eyebrow">
+            <span>//</span> LAB NOTEBOOK
+          </p>
+          <h2>Notes &amp; lessons</h2>
+        </div>
+        <a class="textlink" href={href("notes/")}>
+          All notes <Icon name="arrow" size={15} />
+        </a>
       </div>
-      <a class="textlink" href={href("notes/")}>
-        All notes <Icon name="arrow" size={15} />
-      </a>
-    </div>
-    <NotesCards />
-  </section>
+      <NotesCards />
+    </section>
+  )}
   <div class="projectstrip">
     <Icon name="layers" />
     <a href={href("projects/")}>Explore my projects and lab milestones</a>
