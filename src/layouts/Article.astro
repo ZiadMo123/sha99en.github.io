@@ -3,6 +3,7 @@ import Base from "./Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { href, published } from "../lib/data";
 import { Image } from "astro:assets";
+import { displayTags } from "../lib/writeup-filters";
 interface Props {
   post: CollectionEntry<"writeups" | "notes">;
   draft?: boolean;
@@ -85,7 +86,7 @@ const prev = i > 0 ? entries[i - 1] : null,
       {d.tags.length > 0 && (
         <div class="block">
           <p class="eyebrow">// TAGS</p>
-          {d.tags.map((t) => (
+          {displayTags(d.tags).map((t) => (
             <span>#{t} </span>
           ))}
         </div>
