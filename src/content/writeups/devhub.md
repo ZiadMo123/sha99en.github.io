@@ -1,5 +1,5 @@
-﻿---
-title: "DevHub"
+---
+title: "HTB DevHub - Writeup"
 date: 2026-12-02
 summary: "From MCPJam Inspector to a Jupyter session and an internal operations API exposing the root SSH key."
 category: "Hack The Box"
@@ -10,7 +10,7 @@ status: "retired"
 draft: false
 ---
 
-![DevHub machine icon](/images/devhub/machine-icon.png)
+![DevHub machine icon](../../images/devhub/machine-icon.png)
 
 ## Enumeration
 
@@ -44,7 +44,7 @@ PORT      STATE SERVICE VERSION
 
 The website on port 80 described three components: an MCP Inspector, an analytics dashboard and a code repository. The Inspector was the first service I wanted to look at because Nmap had already identified its HTML title on port 6274.
 
-![DevHub internal development platform](/images/devhub/homepage.png)
+![DevHub internal development platform](../../images/devhub/homepage.png)
 
 ## Initial access as mcp-dev
 
@@ -52,13 +52,13 @@ The service on port 6274 was MCPJam Inspector 1.4.2. I identified CVE-2026-23744
 
 I received a shell as `mcp-dev` and upgraded it to a PTY.
 
-![Initial shell as mcp-dev](/images/devhub/initial-shell.png)
+![Initial shell as mcp-dev](../../images/devhub/initial-shell.png)
 
 ## Lateral movement to analyst
 
 I checked the home directories and found another local user named `analyst`.
 
-![Home directory enumeration](/images/devhub/home-directories.png)
+![Home directory enumeration](../../images/devhub/home-directories.png)
 
 While looking for passwords, API keys and running processes, I found that JupyterLab was listening on loopback port 8888. I used Chisel to access it from my machine.
 
@@ -76,7 +76,7 @@ While looking for passwords, API keys and running processes, I found that Jupyte
 
 Opening `http://127.0.0.1:8888` brought up the Jupyter token authentication page.
 
-![JupyterLab login page](/images/devhub/jupyter-login.png)
+![JupyterLab login page](../../images/devhub/jupyter-login.png)
 
 The running process exposed its authentication token in the command-line arguments. The relevant process was:
 
@@ -86,7 +86,7 @@ manalyst 1066 0.0 2.4 182524 96588 ? Ss 19:47 0:04 /home/analyst/jupyter-env/bin
 
 After authenticating, I opened a terminal in JupyterLab. Running `id` confirmed that the terminal was running as `analyst`, and the home directory contained `user.txt`.
 
-![Analyst terminal and user flag location](/images/devhub/analyst-terminal.png)
+![Analyst terminal and user flag location](../../images/devhub/analyst-terminal.png)
 
 ## Privilege escalation through OPSMCP
 

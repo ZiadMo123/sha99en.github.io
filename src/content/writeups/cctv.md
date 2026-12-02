@@ -1,5 +1,5 @@
-﻿---
-title: "CCTV"
+---
+title: "HTB CCTV - Writeup"
 date: 2026-12-02
 summary: "ZoneMinder SQL injection, password reuse and command injection in a root-run motionEye service."
 category: "Hack The Box"
@@ -10,7 +10,7 @@ status: "retired"
 draft: false
 ---
 
-![CCTV machine icon](/images/cctv/machine-icon.png)
+![CCTV machine icon](../../images/cctv/machine-icon.png)
 
 ## Enumeration
 
@@ -146,7 +146,7 @@ motioneye.service                loaded active running motionEye Server
 
 Given the purpose of the machine, I focused on motionEye. I also found a server log under `/opt/saneo/backups` showing repeated successful operations by `sa_mark`. This suggested there was another account involved in the camera service, but I decided to investigate the root-run service first.
 
-![Server log showing sa_mark operations](/images/cctv/server-log.png)
+![Server log showing sa_mark operations](../../images/cctv/server-log.png)
 
 The service definition confirmed its execution context.
 
@@ -206,7 +206,7 @@ I found [GHSA-j945-qm58-4gjx](https://github.com/advisories/GHSA-j945-qm58-4gjx)
 
 My notes also contain a reproduction using an interface on port 9999 with a sample RTSP camera. This is distinct from the target SSH tunnel on port 8765. I added a sample camera to access the camera-specific settings.
 
-![motionEye Add Camera dialog](/images/cctv/add-camera.png)
+![motionEye Add Camera dialog](../../images/cctv/add-camera.png)
 
 I tested the image filename field under Still Images with a harmless command that attempted to create `/tmp/test`. The browser rejected the input. I then examined the client-side validation code, particularly `makeTextValidator` and the per-element `validate()` method.
 

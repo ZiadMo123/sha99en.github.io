@@ -1,5 +1,5 @@
 ---
-title: "Jeeves - Hack The Box Writeup"
+title: "HTB Jeeves - Writeup"
 date: 2026-12-01
 summary: "From an exposed Jenkins Script Console to a KeePass database, pass-the-hash, and a hidden NTFS alternate data stream."
 category: "Hack The Box"
