@@ -1,4 +1,4 @@
----
+﻿---
 title: "CCTV"
 date: 2026-12-02
 summary: "ZoneMinder SQL injection, password reuse and command injection in a root-run motionEye service."
@@ -10,7 +10,7 @@ status: "retired"
 draft: false
 ---
 
-![CCTV machine icon](../../images/cctv/machine-icon.png)
+![CCTV machine icon](/images/cctv/machine-icon.png)
 
 ## Enumeration
 
@@ -138,15 +138,15 @@ I ran LinPEAS to look for potential privilege escalation paths. Two services sto
 ```text
 ModemManager.service             loaded active running Modem Manager
   Potential issue in service: ModemManager.service
-  └─ RUNS_AS_ROOT: Service runs as root
+  â””â”€ RUNS_AS_ROOT: Service runs as root
 motioneye.service                loaded active running motionEye Server
   Potential issue in service: motioneye.service
-  └─ RUNS_AS_ROOT: Service runs as root
+  â””â”€ RUNS_AS_ROOT: Service runs as root
 ```
 
 Given the purpose of the machine, I focused on motionEye. I also found a server log under `/opt/saneo/backups` showing repeated successful operations by `sa_mark`. This suggested there was another account involved in the camera service, but I decided to investigate the root-run service first.
 
-![Server log showing sa_mark operations](../../images/cctv/server-log.png)
+![Server log showing sa_mark operations](/images/cctv/server-log.png)
 
 The service definition confirmed its execution context.
 
@@ -206,7 +206,7 @@ I found [GHSA-j945-qm58-4gjx](https://github.com/advisories/GHSA-j945-qm58-4gjx)
 
 My notes also contain a reproduction using an interface on port 9999 with a sample RTSP camera. This is distinct from the target SSH tunnel on port 8765. I added a sample camera to access the camera-specific settings.
 
-![motionEye Add Camera dialog](../../images/cctv/add-camera.png)
+![motionEye Add Camera dialog](/images/cctv/add-camera.png)
 
 I tested the image filename field under Still Images with a harmless command that attempted to create `/tmp/test`. The browser rejected the input. I then examined the client-side validation code, particularly `makeTextValidator` and the per-element `validate()` method.
 
@@ -229,3 +229,4 @@ function validate() {
 The validation was enforced in the browser, not at the point where the server wrote the configuration. I modified the browser-side validation during the lab test, then set capture mode to interval snapshots with an interval of 10. When Motion processed the crafted filename, the command ran in the context of the root-run service and the listener received the root shell.
 
 The original notes end at this point and do not include a terminal transcript of the final root shell or flag contents.
+

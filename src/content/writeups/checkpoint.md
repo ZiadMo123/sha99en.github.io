@@ -1,4 +1,4 @@
----
+﻿---
 title: "Checkpoint"
 date: 2026-12-02
 summary: "Active Directory object restoration, VS Code extension abuse, BadSuccessor and credential recovery from a VM memory snapshot."
@@ -10,7 +10,7 @@ status: "retired"
 draft: false
 ---
 
-![Checkpoint machine icon](../../images/checkpoint/machine-icon.png)
+![Checkpoint machine icon](/images/checkpoint/machine-icon.png)
 
 ## Enumeration
 
@@ -220,11 +220,11 @@ For the manual approach, I created the following structure:
 
 ```text
 checkpoint-helper/
-├── [Content_Types].xml
-├── extension.vsixmanifest
-└── extension/
-    ├── package.json
-    └── extension.js
+â”œâ”€â”€ [Content_Types].xml
+â”œâ”€â”€ extension.vsixmanifest
+â””â”€â”€ extension/
+    â”œâ”€â”€ package.json
+    â””â”€â”€ extension.js
 ```
 
 The manifest identified the extension as `checkpoint-helper`, with an installation target of `Microsoft.VisualStudio.Code`. Its package metadata specified the compatible VS Code engine and the entry point.
@@ -244,7 +244,7 @@ The manifest identified the extension as `checkpoint-helper`, with an installati
 
 The extension's activation handler was used to demonstrate execution in the context of the account that installed it. The original notes show the payload construction below.
 
-![Extension payload construction from the lab notes](../../images/checkpoint/extension-payload.png)
+![Extension payload construction from the lab notes](/images/checkpoint/extension-payload.png)
 
 I packaged the files into the VSIX archive.
 
@@ -267,7 +267,7 @@ After placing the extension on the writable share, I waited for the lab's automa
 smbclient //10.129.17.251/DevDrop -U 'mark.davies%<redacted>' -c 'put checkpoint-helper.vsix'
 ```
 
-![Incoming connection after the extension was installed](../../images/checkpoint/extension-shell.png)
+![Incoming connection after the extension was installed](/images/checkpoint/extension-shell.png)
 
 The second approach in my notes used Metasploit's `multi/fileformat/visual_studio_vsix_exec` module to generate the same type of package, with a matching handler. The resulting VSIX was also uploaded to the share. This was an alternative to building the extension by hand.
 
@@ -281,11 +281,11 @@ I was now operating as `ryan.brooks`. I wanted to enumerate the domain using Sha
 
 I imported the collected ZIP into BloodHound and searched for `RYAN.BROOKS@CHECKPOINT.HTB`.
 
-![Ryan's BloodHound object information](../../images/checkpoint/bloodhound-ryan.png)
+![Ryan's BloodHound object information](/images/checkpoint/bloodhound-ryan.png)
 
 The Outbound Object Control section revealed `GenericWrite` over `SVC_DEPLOY`.
 
-![GenericWrite relationship between Ryan and the deployment account](../../images/checkpoint/bloodhound-genericwrite.png)
+![GenericWrite relationship between Ryan and the deployment account](/images/checkpoint/bloodhound-genericwrite.png)
 
 I attempted to change the service account password, but that did not work. GenericWrite does not inherently grant the password-reset extended right, so I needed another route. I also tried obtaining a more stable shell and looked at the Kerberos tickets available in the current session.
 
@@ -528,7 +528,7 @@ Since the SMB client did not display a transfer percentage, I monitored the loca
 watch -n 2 'du -sh ~/'"'"'Windows Server 2019-Snapshot1.vmem'"'"' 2>/dev/null'
 ```
 
-![Monitoring the memory snapshot download](../../images/checkpoint/memory-download.png)
+![Monitoring the memory snapshot download](/images/checkpoint/memory-download.png)
 
 ## Memory forensics
 
@@ -585,3 +585,4 @@ C:\Users\max.palmer\Desktop> type root.txt
 ```
 
 This confirmed SYSTEM access and the final flag.
+
