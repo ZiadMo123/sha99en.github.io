@@ -50,7 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           ziad<span>@</span>lab<span>:~$</span>
         </a>
         <nav aria-label="Main navigation">
-          {["Writeups", ...(NOTES_ENABLED ? ["Notes"] : []), "About"].map((v) => (
+          {["Writeups", ...(NOTES_ENABLED ? ["Notes"] : []), "About", "Contact"].map((v) => (
             <a
               aria-current={
                 Astro.url.pathname.startsWith(href(v.toLowerCase() + "/"))
